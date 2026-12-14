@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reflections on teaching NLP LLMs</title>
+<style>
+  body {
+    font: normal 100% Cambria, Avenir Next, Times, serif;
+    color: #212529;
+    margin: 0;
+    padding: 0;
+  }
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 4rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+  }
+  .post-date {
+    font-size: 0.95rem;
+    color: #666;
+    font-style: italic;
+    margin-top: 0;
+    margin-bottom: 2rem;
+  }
+  h2 {
+    font-size: 1.4rem;
+    margin-top: 2.2rem;
+    margin-bottom: 0.8rem;
+    clear: both;
+  }
+  h3 {
+    font-size: 1.15rem;
+    margin-top: 1.6rem;
+    margin-bottom: 0.6rem;
+    clear: both;
+  }
+  h4 {
+    font-size: 1.05rem;
+    margin-top: 1.4rem;
+    margin-bottom: 0.5rem;
+    clear: both;
+  }
+  p, li {
+    line-height: 1.6;
+    font-size: 1.05rem;
+  }
+  a:link {
+    color: #7938A3;
+  }
+  a:visited {
+    color: #57068C;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 2rem auto;
+  }
+  figure {
+    margin: 2rem 0;
+  }
+  figure img {
+    margin: 0 auto 0.5rem;
+  }
+  figcaption {
+    font-size: 0.85rem;
+    color: #666;
+    text-align: center;
+  }
+  blockquote {
+    margin: 1.2rem 0;
+    padding: 0.2rem 1.2rem;
+    border-left: 3px solid #ddd;
+    color: #444;
+  }
+  hr {
+    margin: 2rem 0;
+    border: none;
+    border-top: 1px solid #ddd;
+  }
+  #main-nav {
+    background: aliceblue;
+    padding: 10px 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  #main-nav a {
+    font: normal 100% Cambria, Avenir Next, Times, serif;
+    text-decoration: none;
+    color: #212529;
+  }
+  #main-nav a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+<nav id="main-nav">
+  <a href="../../index.html">&larr; Greg Durrett</a>
+</nav>
+<div class="container">
+
+<h1>Reflections on teaching <s>NLP</s> LLMs</h1>
+
+<p class="post-date">December 15, 2026</p>
+
+<img src="images/teaching-llms-graphic.png" alt="A cartoon professor points at a chalkboard diagram of a neural network labeled 'LLMs' while students in the audience look at laptops showing a chatbot icon saying 'homework done'">
+
+<p>I taught <a href="https://gregdurrett.github.io/courses/online-course/materials.html">&quot;NLP&quot; classes</a> for around 8 years. Over 2000 students took various versions of my courses.</p>
+
+<p>In spring 2026, I shifted to teaching a new course which is a slimmed-down version of Stanford CS 336 &quot;Language Modeling from Scratch,&quot; created by Percy Liang and Tatsunori Hashimoto: <a href="https://cs336.stanford.edu/">https://cs336.stanford.edu/</a></p>
+
+<p>This post shares my reflections on having taught this course in spring and fall 2026. Two main takeaways:</p>
+
+<ul>
+<li>The assignments teach valuable conceptual knowledge. However, the implementation itself emphasizes hands-on practice that is outdated with the rise of coding agents.</li>
+<li>We need to rethink course design to teach the same conceptual knowledge without being tied up in outdated practice. I describe some changes to the assignments and projects that can help achieve this goal.</li>
+</ul>
+
+<h3>The past of teaching NLP</h3>
+
+<p>Around 2020, the first lecture in my NLP classes typically introduced NLP as an engineering discipline focused on systems involving human language data. This field mixed machine learning concepts (neural net architectures, optimization) with linguistic concepts (syntax, semantics, discourse). We covered tasks like translation, summarization, question answering, syntactic parsing, and more.</p>
+
+<p>At this time, many problems still benefited from task-specific engineering with the domain knowledge of linguistics. There was a happy knock-on effect that understanding linguistics allowed you to talk to linguists and others working on understanding human language better.</p>
+
+<h3>The present of teaching <s>NLP</s> LLMs</h3>
+
+<p>What does it mean to teach &quot;NLP&quot; in 2026? Well, for starters, I don't teach those tasks that I mentioned before. <a href="https://arxiv.org/pdf/2209.12356">Summarization</a> was quickly subsumed by LLMs and others mostly followed suit. Short of historical appreciation, I don't see a reason to have lectures on these topics.</p>
+
+<p>Instead, I've taken to teaching &quot;how do you build LLMs?&quot;, following the excellent example of <a href="https://cs336.stanford.edu/">Stanford CS 336</a>. This course covers a lot of machine learning (neural nets, optimization, how to build a Transformer), some SysML, and a tiny bit of NLP (tokenization), all with a heavy emphasis on do-it-yourself coding.</p>
+
+<p>In 2026, the projects can be one-shot by modern coding models. For the sake of assessment, I pair each project with an in-class quiz to make sure students understand what they just submitted. This &quot;patch&quot; makes the class work from an assessment standpoint and it still ends up being pretty challenging thanks to hard quiz and exam questions.</p>
+
+<p>But is it the right approach to hold students' feet to the fire to implement this stuff from scratch? Is this the best course if I were designing one in 2027 or beyond?</p>
+
+<p>The rest of this post assumes the following. (1) Knowledge work will continue to exist. (2) Deep knowledge of machine learning will still be useful for humans working in this domain. (3) Humans working in this domain will always work with AI.</p>
+
+<h3>Legacy skills</h3>
+
+<img src="images/slide-rule.png" alt="A Bluechner slide rule, a mechanical calculation device with sliding scales for multiplication, roots, powers, and trigonometry">
+
+<p><strong>The slide rule.</strong> A slide rule was a mechanical calculation device that enabled easy computation of multiplication, roots and powers, trigonometry, etc. Its use was taught in schools. In my schooling in upstate New York in the late 1990s and early 2000s, some math classrooms still had a large slide rule above the blackboard. Slide rules were widely used until the late 1970s, <a href="https://sliderulemuseum.com/Calculators.shtml">when the TI-30 calculator was released, which was cheaper than a slide rule.</a></p>
+
+<p>I never learned to use a slide rule, and I would guess very few readers of this post did. Not teaching the use of a slide rule potentially loses two things:</p>
+
+<ul>
+<li>Procedural knowledge: how to compute with a slide rule. This knowledge is likely lost for good, but not very valuable.</li>
+<li>Conceptual knowledge: intuition and estimation about mathematical computation. This knowledge is not lost. We figured out ways to teach math that focus more directly on these skills.</li>
+</ul>
+
+<p>It's possible that I have a worse functional knowledge of arithmetic than someone who used the slide rule; that is, that the lack of the procedural knowledge impacts the conceptual knowledge as well. But the right math teaching should avoid this.</p>
+
+<p>Using a slide rule is a legacy skill. The procedural knowledge it encapsulates is no longer valuable.</p>
+
+<p><strong>The dataloader.</strong> Just as the slide rule was not really necessary to understand multiplication, learning the plumbing of deep learning is no longer necessary to understand deep learning.</p>
+
+<p>One of the tricky parts of implementing seq2seq models (e.g., from Attention Is All You Need) was data loading. One challenge is getting all of the data into tensors of the right shapes. If I want to train a seq2seq Transformer on a batch of data where input French sentences of lengths 17, 28, and 34 are translated into target English sentences of lengths 20, 22, and 21, I need to at least do the following:</p>
+
+<ul>
+<li>Stack these vectors into matrices and pad them to be rectangular: form a 3x34 matrix of inputs and a 3x22 matrix of outputs.</li>
+<li>Construct input and output masks to avoid the padding tokens impacting the computation.</li>
+</ul>
+
+<p>These operations were quite tricky to get right the first time you did them. It was a major component of the assignment that could take students multiple hours to understand, reason about, and fully debug.</p>
+
+<p>Moreover, if you had the procedural knowledge of how to do this and maybe 50-100 other similar bits of knowledge, you could get a nice job as a machine learning engineer. I'm oversimplifying of course, but this training had value.</p>
+
+<p>But building a dataloader is now a legacy skill. With coding agents, I don't see why we would ever need to write such code again. It is easy to write down what the dataloader should produce and easy to check that LLM-generated code is consistent with that specification. I don't think I should be spending time in lectures, homeworks, and quizzes drilling this skill.</p>
+
+<p><strong>Legacy skills in an LLM course.</strong> The course I teach currently covers:</p>
+
+<ul>
+<li>The Transformer architecture: basics of neural networks, multi-head self attention, positional encoding, tokenization, how it is implemented and trained.</li>
+<li>Recipes for building LLMs: data mixes, SFT, DPO, GRPO, etc.</li>
+<li>SysML: GPUs, parallelism.</li>
+<li>Miscellaneous other stuff: agents, VLMs, etc.</li>
+</ul>
+
+<p>Each of these mixes procedural and conceptual knowledge pretty deeply, and I won't go point-by-point through each lecture. Taking the Transformer architecture as an example: the concepts here, like intuition behind self-attention, feel very important! But the procedural knowledge of putting the pieces together is really only useful to help understand the design. And even this may be less useful if recursive self improvement runs away with architecture optimization.</p>
+
+<p>If we excise all of the procedural knowledge from this class, it stops feeling rigorous. It starts feeling like the blog post tour of LLMs, providing surface level understanding about all of these topics.</p>
+
+<h3>The future of teaching LLMs</h3>
+
+<p>Learning legacy skills might help students gain conceptual knowledge, but a course teaching legacy skills isn't well-positioned for the future.</p>
+
+<p>We are left with the following challenges:</p>
+
+<ul>
+<li>What legacy skills should still be taught as essential pathways to conceptual knowledge?</li>
+<li>How do we modernize the procedural knowledge we teach to keep it relevant?</li>
+</ul>
+
+<p>Math education successfully moved into a world of calculators, teaching calculation and estimation skills without the calculator but nevertheless preparing all students to use a calculator eventually. We need to do the same for LLMs: teach reasoning about what they do, and avoid overreliance on coding agents (calculators), but recognize that work in practice will always use coding agents.</p>
+
+<p>Two related classes that already embody this intuition:</p>
+
+<ul>
+<li>Tatsu's <a href="https://deep-learning-alchemy.github.io/">Deep Learning Alchemy</a>: you need enough understanding to make predictions about how new experiments would work, which is a good epistemic framework. This is kind of the &quot;intuition and estimation&quot; version of LLMs rather than building them from scratch.</li>
+<li>Kyunghyun Cho's version of <a href="https://kyunghyuncho.me/teaching-fundamentals-of-machine-learning/">Fundamentals of Machine Learning</a>: machine learning algorithms are vibe coded, giving intuition and visualization without a heavy emphasis on implementation.</li>
+</ul>
+
+<p>Here's how I think we can apply this to teaching LLMs.</p>
+
+<h4>Recommendation 1: Restructure assignments</h4>
+
+<p>Assignments should not focus on whole-cloth construction of systems. This design places too much emphasis on what coding agents can already do well. Students not using coding agents will be extremely bogged down in minutiae. Students using coding agents will breeze through the project without seeing the failures that they might have otherwise seen.</p>
+
+<p>Instead, I propose the following: pre-built environments (Docker containers) with various states of codebases already there. The basic model or algorithm is already implemented. These are paired with exploration challenges for each environment.</p>
+
+<p>For instance, rather than building a tokenizer from scratch, you would instead move through four different environments with tokenizers that have the following properties:</p>
+
+<ul>
+<li>Fails to handle special tokens correctly. This requires probing the data to understand what special tokens are there, understanding how special tokens are handled, how they should be handled, and making a fix.</li>
+<li>Uses slow merging logic and requires optimization. This requires profiling and implementing a faster version.</li>
+<li>Implements a different tokenizer than the BPE reference, like <a href="https://arxiv.org/pdf/2004.03720">unigram LM tokenization</a>. This requires analyzing the differences from the reference.</li>
+<li>Doesn't use pretokenization but instead uses an approach like <a href="https://arxiv.org/abs/2503.13423">SuperBPE</a> to merge across whitespace. This would ask: what if this approach is retrofitted with a whitespace pretokenizer? How does that differ from the original tokenization?</li>
+</ul>
+
+<p>#1 and #2 here are debugging, but these should not all be debugging. Instead, the idea is to set up situations that require reasoning about the tokenizer in a conceptual way, but which still involve an implementation solution.</p>
+
+<p>As a bonus, this probably would've been a crazy amount of work for an instructor to do prior to 2025, but with coding agents, making 10+ environments per assignment is fairly doable.</p>
+
+<p>Coding agents could still very likely one-shot these homeworks. And some students will use them. But such assignments help us keep the focus on understanding without the illusion that the main product is code. The main product is the functional understanding of the code.</p>
+
+<h4>Recommendation 2: Restructure projects</h4>
+
+<p>My courses include an independent final project. Students want to build stuff with LLMs. That said, coding agents have made it hard to administer these effectively. There are plenty of slop projects in areas I don't have much understanding of. They are weak projects, but it's hard for me to tell why they are weak.</p>
+
+<p>I want future submissions to be in one of two tracks:</p>
+
+<p><strong>Track 1: Engineering.</strong> The students' deliverable is a live demo of a system. The challenge is for students to illustrate as many features of this system as possible that they argue couldn't have been built by a coding agent with a simple prompt. Show evidence of why this is challenging and what about the system is impressive, including what's not been done in prior work. These deliverables remove the focus from a slop report describing the features of the system.</p>
+
+<p><strong>Track 2: Science.</strong> The students' deliverables are a research question, an oral presentation on that research question, and a Claude artifact or similar showing results, ideally with the potential for interaction.</p>
+
+<p>The research question needs to be strongly grounded in prior work and the students should justify why it's interesting. The presentation and artifact should focus on interpreting the results, sharing the most important findings, and describing how much confidence should be placed in them.</p>
+
+<p>This change is more evolutionary than revolutionary. We de-emphasize the report and the methods (which coding agents can do) and upweight the importance of analyzing and calibrating the results.</p>
+
+<h3>Final Thoughts</h3>
+
+<p>I think students should still learn LLMs and empirical machine learning, but we need to deeply rethink how that teaching is structured.</p>
+
+<p>These conversations are necessary throughout the university. There are broader questions about how university courses should be taught in the era of AI. I don't claim to have the answers for every discipline! But thinking through the changes in procedural and conceptual knowledge can help us get there.</p>
+
+<p><em>Thanks to Tatsunori Hashimoto, Jonathan Kummerfeld, Jessy Li, and Eunsol Choi for comments on this post.</em></p>
+
+</div>
+</body>
+</html>
